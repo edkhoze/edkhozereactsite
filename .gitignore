@@ -34,6 +34,9 @@ bin/
 # Local Claude Code settings
 .claude/settings.local.json
 
+# Vite 8 dependency cache (created by the dev server)
+.vite/
+
 # Playwright
 test-results/
 playwright-report/
