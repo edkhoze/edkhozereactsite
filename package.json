@@ -12,7 +12,10 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "postbuild": "node -e \"require('fs').copyFileSync('build/index.html','build/404.html')\""
+    "postbuild": "node -e \"require('fs').copyFileSync('build/index.html','build/404.html')\"",
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots=all",
+    "test:report": "playwright show-report"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",
@@ -27,6 +30,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^22.16.5",
     "@types/react": "^18.3.23",
     "@types/react-dom": "^18.3.7",

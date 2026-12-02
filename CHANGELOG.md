@@ -4,6 +4,13 @@ Notable changes to edkhoze.com. Dates are when the change landed on `master`.
 
 ## [2.0.1] — 2026-12-02 — Maintenance
 
+### Added
+- Playwright test suite (`npm test`), run against the production build on desktop and mobile:
+  - visual regression screenshots of the full page, each section, the mobile menu and the
+    Not Found page;
+  - smoke tests for meta tags, console errors, images, navigation, the 404 page and the build output.
+- Accessible label and `aria-expanded` on the mobile menu button.
+
 ### Security
 - Resolved all 24 `npm audit` findings (1 critical, 10 high, 13 moderate), mostly in build
   tooling: Vite, PostCSS, cross-spawn, lodash, nanoid and others.
@@ -28,7 +35,8 @@ Notable changes to edkhoze.com. Dates are when the change landed on `master`.
 - Fixed stale settings: `homepage` in `package.json`, build output folder in the `.esproj`.
 
 ### Docs
-- Rewrote `README.md` (setup, scripts, where to edit content, deployment, custom domain, Chatbase).
+- Rewrote `README.md` (setup, scripts, where to edit content, testing, deployment, custom domain,
+  Chatbase).
 - Replaced the generated `CHANGELOG.md` with this file.
 
 ## [2.0.0] — 2026-03-29 — Redesign

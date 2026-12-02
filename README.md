@@ -33,9 +33,12 @@ To test from a phone or another device on your network, expose the dev server ex
 | -------------------- | ------------------------------------------------------------------------------ |
 | `npm run dev`        | Start the Vite dev server with hot reload                                      |
 | `npm run build`      | Production build to `build/`, then copy `index.html` to `404.html` (see below) |
-| `npm run build:dev`  | Build in development mode (for debugging)                           |
+| `npm run build:dev`  | Build in development mode (for debugging)                                      |
 | `npm run preview`    | Serve the contents of `build/` locally to check a production build             |
 | `npm run lint`       | Run ESLint over the source                                                      |
+| `npm test`           | Build, then run the Playwright visual + smoke tests (see [Testing](#testing))  |
+| `npm run test:update`| Re-take all baseline screenshots after an intentional visual change            |
+| `npm run test:report`| Open the HTML report of the last test run, with image diffs                    |
 | `npm run deploy`     | Build, then publish `build/` to the `gh-pages` branch                          |
 
 ## Editing the CV content
@@ -45,7 +48,7 @@ array/object at the top of its file, so most updates are just text edits.
 
 | Section on the page            | File                                  | Anchor        |
 | ------------------------------ | ------------------------------------- | ------------- |
-| Top navigation + mobile menu   | `Navigation.tsx`, `NavLinks.tsx`      | —             |
+| Top navigation + mobile menu   | `Navigation.tsx` (`navItems` array)   | —             |
 | Hero (name, headline, code panel, certifications) | `Hero.tsx`         | —             |
 | Skills                         | `Skills.tsx`                          | `#skills`     |
 | Experience                     | `Experience.tsx`                      | `#experience` |
@@ -54,8 +57,8 @@ array/object at the top of its file, so most updates are just text edits.
 | Footer                         | `src/pages/Index.tsx`                 | —             |
 
 Some sections are currently **hidden** but kept for later: `About.tsx`, `Achievements.tsx` and
-`Education.tsx`. To show one again, uncomment it in `src/pages/Index.tsx` (and add a nav link in
-`NavLinks.tsx` if needed).
+`Education.tsx`. To show one again, uncomment it in `src/pages/Index.tsx` (and add it to `navItems`
+in `Navigation.tsx` if it needs a nav link).
 
 Page title, meta description and social-sharing (Open Graph / Twitter) tags are in `index.html`.
 
@@ -68,6 +71,41 @@ rationale and the original mock-ups (generated with Google Stitch) are in `desig
 - `designs/hero_and_about_me_section/DESIGN.md` — the full "Compiled Architect" design system
 - `designs/skills_and_experience_section/`
 - `designs/projects_and_contact_section/`
+
+## Testing
+
+There are [Playwright](https://playwright.dev/) tests in `tests/`, run against a production build
+served by `vite preview` on port 4173, in two viewports: **desktop** (1280×800 Chrome) and
+**mobile** (Pixel 7).
+
+```bash
+npx playwright install chromium   # once per machine: downloads the test browser
+npm test
+```
+
+- **`tests/visual.spec.ts`: visual regression.** Screenshots of the full page, the first screen,
+  each section, the mobile menu and the Not Found page are compared pixel-for-pixel with the
+  baselines in `tests/__screenshots__/<platform>/<desktop|mobile>/`. Any difference fails the test;
+  a one-letter text change is enough.
+- **`tests/smoke.spec.ts`: behaviour.** Title/meta tags, no console errors, all images load,
+  nav links scroll to their sections, the mobile menu works, unknown URLs show Not Found, and the
+  build contains `404.html` and `CNAME`.
+
+To keep screenshots identical between runs, the tests block the Chatbase widget, freeze the clock
+(so the footer year doesn't change), switch off CSS animations, wait for web fonts, and hide the
+fixed nav bar in the section screenshots (`tests/hide-fixed-nav.css`).
+
+**When a test fails**, run `npm run test:report` to see the expected, actual and diff images
+side by side.
+- If the change was **unintended**, fix the code.
+- If it was **intended** (you edited content or the design), run `npm run test:update`, check the
+  new images in `tests/__screenshots__/`, and commit them with your change.
+
+Baselines are **per operating system**, because fonts render slightly differently. The committed
+ones are for Windows (`win32`). Running the tests on macOS, Linux or GitHub Actions for the first
+time creates a separate set for that platform with `npm run test:update`.
+
+Suggested routine before deploying: `npm run lint && npm test && npm run deploy`.
 
 ## Deployment
 
@@ -111,8 +149,7 @@ npm audit          # check for known vulnerabilities
 npm update         # apply non-breaking (semver-compatible) updates
 ```
 
-After updating, run `npm run lint`, `npm run build` and check the site with `npm run preview` before
-deploying. Major-version upgrades (React 19, Tailwind 4, Vite 8, ESLint 10…) need individual
+After updating, run `npm run lint` and `npm test` before deploying. Major-version upgrades (React 19, Tailwind 4, Vite 8, ESLint 10…) need individual
 attention and testing; see `CHANGELOG.md` for what has been done so far.
 
 ## Project layout
@@ -124,6 +161,7 @@ src/
   lib/utils.tsx   cn() helper for merging Tailwind classes
   pages/          Index (the CV page) and NotFound
   index.css       Tailwind layers + design tokens
+tests/            Playwright visual + smoke tests and baseline screenshots
 designs/          Design system docs and Stitch mock-ups
 edkhozereactsite.esproj   Visual Studio project file (optional, for opening in VS)
 ```
