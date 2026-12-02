@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4173;
+const PORT = Number(process.env.PW_PORT ?? 4173);
 
 // Make Chromium's text rendering deterministic (no GPU / LCD sub-pixel anti-aliasing), so
 // pixel-exact comparisons don't flake when many tests run in parallel.
@@ -79,7 +79,9 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
+    // --bypass-lock: Vite 8 refuses to start a second preview server for the same project
+    // (e.g. one you have open yourself); the test server is deliberately a separate one.
+    command: `npm run build && npm run preview -- --port ${PORT} --strictPort --bypass-lock`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
