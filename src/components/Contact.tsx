@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Mail, Phone, Linkedin } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
+import LinkedinIcon from "@/components/icons/LinkedinIcon";
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -27,7 +28,7 @@ const Contact = () => {
       hoverArrow: "group-hover:text-terminal-green",
     },
     {
-      icon: Linkedin,
+      icon: LinkedinIcon,
       label: "LINKEDIN/EDWARDKHOZE",
       href: "https://www.linkedin.com/in/edwardkhoze/",
       iconColor: "text-terminal-cyan",
