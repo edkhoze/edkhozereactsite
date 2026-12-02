@@ -75,25 +75,41 @@ rationale and the original mock-ups (generated with Google Stitch) are in `desig
 ## Testing
 
 There are [Playwright](https://playwright.dev/) tests in `tests/`, run against a production build
-served by `vite preview` on port 4173, in two viewports: **desktop** (1280×800 Chrome) and
-**mobile** (Pixel 7).
+served by `vite preview` on port 4173, at 7 screen sizes. Each one is a Playwright "project":
+
+| Project            | Device / size                   | Browser engine | Layout it covers                 |
+| ------------------ | ------------------------------- | -------------- | -------------------------------- |
+| `phone-small`      | iPhone SE (3rd gen), 375×667    | WebKit         | smallest common phone            |
+| `iphone`           | iPhone 16, 393×659              | WebKit         | typical iPhone                   |
+| `android`          | Pixel 7, 412×839                | Chromium       | typical Android phone            |
+| `tablet-portrait`  | iPad Mini, 768×1024             | WebKit         | `md` breakpoint, hamburger menu  |
+| `tablet-landscape` | iPad Mini landscape, 1024×768   | WebKit         | `lg` breakpoint, desktop nav     |
+| `desktop`          | 1280×800                        | Chromium       | laptop                           |
+| `desktop-wide`     | 1920×1080                       | Chromium       | large monitor (max-width layout) |
+
+WebKit is the engine behind Safari, so the iPhone/iPad projects approximate Safari rendering.
+They're close, but not identical to a real device.
 
 ```bash
-npx playwright install chromium   # once per machine: downloads the test browser
+npx playwright install chromium webkit   # once per machine: downloads the test browsers
 npm test
+npx playwright test --project=iphone     # just one screen size
 ```
 
 - **`tests/visual.spec.ts`: visual regression.** Screenshots of the full page, the first screen,
   each section, the mobile menu and the Not Found page are compared pixel-for-pixel with the
-  baselines in `tests/__screenshots__/<platform>/<desktop|mobile>/`. Any difference fails the test;
-  a one-letter text change is enough.
+  baselines in `tests/__screenshots__/<platform>/<project>/`. A one-letter text change fails the
+  test.
 - **`tests/smoke.spec.ts`: behaviour.** Title/meta tags, no console errors, all images load,
   nav links scroll to their sections, the mobile menu works, unknown URLs show Not Found, and the
-  build contains `404.html` and `CNAME`.
+  build contains `404.html` and `CNAME`. Also checks that no screen size scrolls sideways.
 
 To keep screenshots identical between runs, the tests block the Chatbase widget, freeze the clock
 (so the footer year doesn't change), switch off CSS animations, wait for web fonts, and hide the
-fixed nav bar in the section screenshots (`tests/hide-fixed-nav.css`).
+fixed nav bar in the section screenshots (`tests/hide-fixed-nav.css`). Chromium shades text edges
+very slightly differently from run to run, so `playwright.config.ts` allows a small per-pixel
+colour tolerance (`threshold: 0.35`). That absorbs the noise but still flags a changed letter, even in
+low-contrast grey text.
 
 **When a test fails**, run `npm run test:report` to see the expected, actual and diff images
 side by side.

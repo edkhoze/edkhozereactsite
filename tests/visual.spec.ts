@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { openPage, HIDE_FIXED_NAV } from "./helpers";
+import { openPage, HIDE_FIXED_NAV, hasHamburgerMenu } from "./helpers";
 
 /**
  * Visual regression tests. Each screenshot is compared against the baseline in
@@ -31,13 +31,21 @@ test.describe("visual", () => {
 
   for (const { name, locator } of sections) {
     test(`section: ${name}`, async ({ page }) => {
-      const section = page.locator(locator);
-      await section.scrollIntoViewIfNeeded();
       // Client logos are images: make sure they've all loaded before the shot.
       await page.waitForFunction(() =>
         Array.from(document.images).every((img) => img.complete),
       );
-      await expect(section).toHaveScreenshot(`section-${name}.png`, { stylePath: HIDE_FIXED_NAV });
+      // Clip the section out of a full-page capture rather than scrolling to it: scrolling can
+      // land on fractional pixel offsets, which shifts text anti-aliasing between runs.
+      const box = await page.locator(locator).evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height };
+      });
+      await expect(page).toHaveScreenshot(`section-${name}.png`, {
+        fullPage: true,
+        clip: box,
+        stylePath: HIDE_FIXED_NAV,
+      });
     });
   }
 
@@ -48,7 +56,7 @@ test.describe("visual", () => {
 });
 
 test.describe("visual: mobile menu", () => {
-  test.skip(({ isMobile }) => !isMobile, "Mobile menu only exists on small screens");
+  test.skip(({ viewport }) => !hasHamburgerMenu(viewport), "Hamburger menu only below 1024px");
 
   test("open menu", async ({ page }) => {
     await openPage(page);

@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
-import { openPage } from "./helpers";
+import { openPage, hasHamburgerMenu } from "./helpers";
 
 /** Behaviour checks: things that should keep working regardless of design changes. */
 
@@ -41,7 +41,7 @@ test("all images load", async ({ page }) => {
 });
 
 test.describe("desktop navigation", () => {
-  test.skip(({ isMobile }) => isMobile, "Desktop nav is hidden on small screens");
+  test.skip(({ viewport }) => hasHamburgerMenu(viewport), "Desktop nav only from 1024px");
 
   for (const [label, id] of [
     ["/SKILLS", "skills"],
@@ -58,7 +58,7 @@ test.describe("desktop navigation", () => {
 });
 
 test.describe("mobile navigation", () => {
-  test.skip(({ isMobile }) => !isMobile, "Mobile menu only exists on small screens");
+  test.skip(({ viewport }) => !hasHamburgerMenu(viewport), "Hamburger menu only below 1024px");
 
   test("menu opens, navigates and closes", async ({ page }) => {
     await openPage(page);
@@ -76,9 +76,18 @@ test("unknown URL shows the Not Found page", async ({ page }) => {
   await expect(page).toHaveURL("/");
 });
 
-test("build output is ready for GitHub Pages", async () => {
+test("build output is ready for GitHub Pages", async ({}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "File check only needs to run once");
   // 404.html makes GitHub Pages serve the app for unknown URLs; CNAME keeps the custom domain.
   expect(existsSync("build/404.html")).toBe(true);
   expect(readFileSync("build/404.html", "utf8")).toBe(readFileSync("build/index.html", "utf8"));
   expect(readFileSync("build/CNAME", "utf8").trim()).toBe("edkhoze.com");
+});
+
+test("no horizontal scrolling at this screen size", async ({ page }) => {
+  await openPage(page);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow, "page is wider than the screen").toBeLessThanOrEqual(0);
 });

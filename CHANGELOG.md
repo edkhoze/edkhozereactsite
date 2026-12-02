@@ -5,10 +5,13 @@ Notable changes to edkhoze.com. Dates are when the change landed on `master`.
 ## [2.0.1] — 2026-12-02 — Maintenance
 
 ### Added
-- Playwright test suite (`npm test`), run against the production build on desktop and mobile:
+- Playwright test suite (`npm test`), run against the production build at 7 screen sizes
+  (small phone, iPhone, Android, tablet portrait/landscape, laptop, wide desktop; WebKit for
+  iPhone/iPad, Chromium for the rest):
   - visual regression screenshots of the full page, each section, the mobile menu and the
     Not Found page;
-  - smoke tests for meta tags, console errors, images, navigation, the 404 page and the build output.
+  - smoke tests for meta tags, console errors, images, navigation, horizontal overflow, the 404
+    page and the build output.
 - Accessible label and `aria-expanded` on the mobile menu button.
 
 ### Security
@@ -19,6 +22,7 @@ Notable changes to edkhoze.com. Dates are when the change landed on `master`.
   (`npm run dev -- --host` to opt in).
 
 ### Removed
+- Unused `src/components/NavLinks.tsx`.
 - ~50 unused shadcn/ui component files and their hooks (only `Button` is used).
 - ~40 unused packages, including recharts, react-query, react-hook-form, zod, date-fns,
   react-day-picker, cmdk, vaul, embla-carousel, sonner, most Radix UI primitives,
@@ -27,6 +31,8 @@ Notable changes to edkhoze.com. Dates are when the change landed on `master`.
 - Production bundle shrank from 340 KB → 244 KB JS and 70 KB → 25 KB CSS.
 
 ### Changed
+- Restyled the "Page not found" page to match the site's terminal design. It shows the requested
+  path as a failed `cd` command and no longer logs a console error.
 - Updated remaining dependencies to their latest compatible minor/patch versions.
 - Unknown URLs now show the site's own "Page not found" page on GitHub Pages
   (`build/404.html` is generated after every build).

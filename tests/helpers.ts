@@ -19,3 +19,10 @@ export async function openPage(page: Page, url = "/") {
 
 /** Stylesheet applied only while taking section screenshots (hides the fixed nav bar). */
 export const HIDE_FIXED_NAV = path.resolve("tests/hide-fixed-nav.css");
+
+/** Width at which the desktop nav bar replaces the hamburger menu (Tailwind `lg`). */
+export const DESKTOP_NAV_MIN_WIDTH = 1024;
+
+/** True when the viewport shows the hamburger menu rather than the desktop nav links. */
+export const hasHamburgerMenu = (viewport: { width: number } | null) =>
+  (viewport?.width ?? 0) < DESKTOP_NAV_MIN_WIDTH;
