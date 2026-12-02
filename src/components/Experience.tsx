@@ -137,7 +137,7 @@ const Experience = () => {
           <h2 className="font-mono text-terminal-cyan text-2xl font-bold tracking-tight whitespace-nowrap">
             // work_experience
           </h2>
-          <div className="h-px flex-grow bg-border/20" />
+          <div className="h-px grow bg-border/20" />
         </div>
 
         {/* Timeline */}
@@ -160,6 +160,7 @@ const Experience = () => {
             />
             {/* Erudit label */}
             <div
+              aria-hidden="true" data-decorative
               className="hidden md:block absolute z-20 font-mono text-[10px] text-terminal-green/50 uppercase tracking-widest"
               style={{
                 left: "-14px",

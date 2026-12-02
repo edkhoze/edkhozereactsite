@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Mail, Phone, Linkedin } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
+import LinkedinIcon from "@/components/icons/LinkedinIcon";
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -27,7 +28,7 @@ const Contact = () => {
       hoverArrow: "group-hover:text-terminal-green",
     },
     {
-      icon: Linkedin,
+      icon: LinkedinIcon,
       label: "LINKEDIN/EDWARDKHOZE",
       href: "https://www.linkedin.com/in/edwardkhoze/",
       iconColor: "text-terminal-cyan",
@@ -143,7 +144,7 @@ const Contact = () => {
                     setFormData({ ...formData, name: e.target.value })
                   }
                   placeholder="ENTER_NAME"
-                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 outline-none"
+                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 outline-hidden"
                 />
               </div>
 
@@ -159,7 +160,7 @@ const Contact = () => {
                     setFormData({ ...formData, email: e.target.value })
                   }
                   placeholder="USER@DOMAIN.COM"
-                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 outline-none"
+                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 outline-hidden"
                 />
               </div>
 
@@ -175,7 +176,7 @@ const Contact = () => {
                   }
                   placeholder="DESCRIBE_PROJECT_OR_INQUIRY"
                   rows={4}
-                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 resize-none outline-none"
+                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 resize-none outline-hidden"
                 />
               </div>
 

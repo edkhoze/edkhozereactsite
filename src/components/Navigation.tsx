@@ -91,7 +91,7 @@ const Navigation = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-background/95 backdrop-blur-[16px] lg:hidden">
+        <div className="fixed inset-0 z-40 bg-background/95 backdrop-blur-lg lg:hidden">
           <div className="flex flex-col justify-center h-full px-8 gap-2 pt-16">
             <p className="font-mono text-xs text-muted-foreground mb-6">
               // navigation

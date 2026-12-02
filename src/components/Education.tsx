@@ -19,7 +19,7 @@ const Education = () => {
           <h2 className="font-mono text-primary-foreground text-2xl font-bold tracking-tight whitespace-nowrap">
             // education
           </h2>
-          <div className="h-px flex-grow bg-border/20" />
+          <div className="h-px grow bg-border/20" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

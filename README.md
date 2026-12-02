@@ -8,16 +8,17 @@ hosted on GitHub Pages from the `gh-pages` branch.
 
 | Area        | What's used                                                             |
 | ----------- | ----------------------------------------------------------------------- |
-| Framework   | React 18, TypeScript, React Router 7                                    |
-| Build       | Vite 7 (`@vitejs/plugin-react-swc`), output to `build/`                 |
-| Styling     | Tailwind CSS 3 + `tailwindcss-animate`, design tokens in `src/index.css` |
+| Framework   | React 19, TypeScript 6, React Router 7                                  |
+| Build       | Vite 8 (`@vitejs/plugin-react`), output to `build/`                     |
+| Styling     | Tailwind CSS 4 (`@tailwindcss/vite`), theme and tokens in `src/index.css` |
 | Components  | One shadcn/ui component (`Button`), `lucide-react` icons                |
+| Tests       | Playwright: visual, behaviour, accessibility (axe-core), link check     |
 | Hosting     | GitHub Pages (`gh-pages` branch) behind the custom domain `edkhoze.com` |
 | Chat widget | [Chatbase](https://www.chatbase.co/) embed, loaded from `index.html`    |
 
 ## Getting started
 
-Requires Node.js 20.19+ (developed on Node 24) and npm.
+Requires Node.js 20.19+ or 22.12+ (developed on Node 24) and npm.
 
 ```bash
 npm install
@@ -36,9 +37,10 @@ To test from a phone or another device on your network, expose the dev server ex
 | `npm run build:dev`  | Build in development mode (for debugging)                                      |
 | `npm run preview`    | Serve the contents of `build/` locally to check a production build             |
 | `npm run lint`       | Run ESLint over the source                                                      |
-| `npm test`           | Build, then run the Playwright visual + smoke tests (see [Testing](#testing))  |
+| `npm test`           | Build, then run the visual, behaviour and accessibility tests ([Testing](#testing)) |
 | `npm run test:update`| Re-take all baseline screenshots after an intentional visual change            |
 | `npm run test:report`| Open the HTML report of the last test run, with image diffs                    |
+| `npm run check:links`| Check every external link on the site (run occasionally; see below)            |
 | `npm run deploy`     | Build, then publish `build/` to the `gh-pages` branch                          |
 
 ## Editing the CV content
@@ -79,7 +81,8 @@ Page title, meta description and social-sharing (Open Graph / Twitter) tags are 
 ### Design system
 
 Colours, fonts and surface tokens are defined as CSS variables in `src/index.css` and mapped to
-Tailwind classes in `tailwind.config.ts` (e.g. `bg-surface-low`, `text-terminal-green`). The design
+Tailwind classes in its `@theme` block (e.g. `bg-surface-low`, `text-terminal-green`). Tailwind 4
+has no `tailwind.config.ts`; the whole theme lives in that CSS file. The design
 rationale and the original mock-ups (generated with Google Stitch) are in `designs/`:
 
 - `designs/hero_and_about_me_section/DESIGN.md` — the full "Compiled Architect" design system
@@ -117,13 +120,21 @@ npx playwright test --project=iphone     # just one screen size
 - **`tests/smoke.spec.ts`: behaviour.** Title/meta tags, no console errors, all images load,
   nav links scroll to their sections, the mobile menu works, unknown URLs show Not Found, and the
   build contains `404.html` and `CNAME`. Also checks that no screen size scrolls sideways.
+- **`tests/accessibility.spec.ts`: accessibility.** Runs [axe-core](https://github.com/dequelabs/axe-core)
+  on the home and Not Found pages at every screen size, against WCAG 2.2 A/AA and axe's best
+  practices: labels, alt text, headings, landmarks and colour contrast (at least 4.5:1 for
+  normal text). Purely decorative labels are marked `aria-hidden="true" data-decorative` and
+  excluded: the project cards' "ID: 0x…" and "01 /", and the rotated "Erudit Pty Ltd" timeline
+  label. If you add a similar decorative element, mark it the same way. Anything a reader
+  needs must pass.
 
 To keep screenshots identical between runs, the tests block the Chatbase widget, freeze the clock
 (so the footer year doesn't change), switch off CSS animations, wait for web fonts, and hide the
 fixed nav bar in the section screenshots (`tests/hide-fixed-nav.css`). Chromium shades text edges
 very slightly differently from run to run, so `playwright.config.ts` allows a small per-pixel
 colour tolerance (`threshold: 0.35`). That absorbs the noise but still flags a changed letter, even in
-low-contrast grey text.
+low-contrast grey text. The trade-off: a moderate change of colour or opacity on its own can pass
+unnoticed (the accessibility test still catches text that becomes too dim).
 
 **When a test fails**, run `npm run test:report` to see the expected, actual and diff images
 side by side.
@@ -136,6 +147,19 @@ ones are for Windows (`win32`). Running the tests on macOS, Linux or GitHub Acti
 time creates a separate set for that platform with `npm run test:update`.
 
 Suggested routine before deploying: `npm run lint && npm test && npm run deploy`.
+
+### Broken link check
+
+`npm run check:links` checks every external link on the page: the client websites and LinkedIn.
+It's separate from `npm test` because outside websites go down now and then, which would make
+the normal tests fail at random. Run it every month or two, or before sending the CV out.
+
+- **Broken** (fails the run): the site answered with an error (404, 410, 5xx), or the domain no
+  longer exists.
+- **Can't verify** (warning only): the site blocks automated requests. LinkedIn always does
+  (status 999), and several corporate sites return 403 or don't answer. The check identifies
+  itself honestly and doesn't try to get around bot protection, so open these in a browser to
+  check them by hand.
 
 ## Deployment
 
@@ -179,8 +203,18 @@ npm audit          # check for known vulnerabilities
 npm update         # apply non-breaking (semver-compatible) updates
 ```
 
-After updating, run `npm run lint` and `npm test` before deploying. Major-version upgrades (React 19, Tailwind 4, Vite 8, ESLint 10…) need individual
-attention and testing; see `CHANGELOG.md` for what has been done so far.
+After updating, run `npm run lint` and `npm test` before deploying. Upgrade one major version at a
+time and run the tests after each one; see `CHANGELOG.md` for past upgrades.
+
+Deliberately held back:
+- **TypeScript 7.** typescript-eslint, which `npm run lint` uses, supports TypeScript up to 6.0.
+  Upgrade once it supports 7.
+- **`@types/node` 25+.** The type definitions should match the Node version you run (24), not the
+  newest release.
+
+If `npm test` ever stops with "Found another Vite preview process", a preview server from an
+earlier run is still running. The tests start their own server with `--bypass-lock`, but you can
+also close the old one, or run on another port with `PW_PORT=4180 npm test`.
 
 ## Project layout
 
@@ -191,7 +225,8 @@ src/
   lib/utils.tsx   cn() helper for merging Tailwind classes
   pages/          Index (the CV page) and NotFound
   index.css       Tailwind layers + design tokens
-tests/            Playwright visual + smoke tests and baseline screenshots
+tests/            Playwright tests (visual, smoke, accessibility) and baseline screenshots
+tests/links/      Broken link check (own config: playwright.links.config.ts)
 designs/          Design system docs and Stitch mock-ups
 edkhozereactsite.esproj   Visual Studio project file (optional, for opening in VS)
 ```

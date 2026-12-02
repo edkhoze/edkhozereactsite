@@ -106,7 +106,7 @@ const Skills = () => {
           <h2 className="font-mono text-terminal-green text-2xl font-bold tracking-tight whitespace-nowrap">
             // skills_matrix
           </h2>
-          <div className="h-px flex-grow bg-border/20" />
+          <div className="h-px grow bg-border/20" />
         </div>
 
         {/* Skills Grid */}

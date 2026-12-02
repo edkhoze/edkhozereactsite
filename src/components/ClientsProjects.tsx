@@ -28,7 +28,7 @@ const ClientsProjects = () => {
           <h2 className="font-mono text-primary-foreground text-2xl font-bold tracking-tight whitespace-nowrap">
             // notable_projects
           </h2>
-          <div className="h-px flex-grow bg-border/20" />
+          <div className="h-px grow bg-border/20" />
         </div>
         <p className="text-muted-foreground text-sm mb-12">
           Organisations I had the privilege of helping with their web implementations and digital transformations.
@@ -46,10 +46,10 @@ const ClientsProjects = () => {
             >
               {/* Top row: hex ID + number */}
               <div className="flex justify-between items-start w-full mb-3">
-                <span className="font-mono text-[9px] text-primary-foreground/40 tracking-widest uppercase">
+                <span aria-hidden="true" data-decorative className="font-mono text-[9px] text-primary-foreground/40 tracking-widest uppercase">
                   ID: 0x{String((index + 1) * 1117).padStart(4, "0")}
                 </span>
-                <span className="font-mono text-sm font-bold text-muted-foreground/30">
+                <span aria-hidden="true" data-decorative className="font-mono text-sm font-bold text-muted-foreground/30">
                   {String(index + 1).padStart(2, "0")} /
                 </span>
               </div>
