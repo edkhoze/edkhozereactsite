@@ -18,6 +18,7 @@ const Skills = () => {
       borderColor: "border-terminal-green",
       dotColor: "bg-terminal-green",
       skills: [
+        "DXP / CMS: Sitecore, Optimizely",
         "Frontend: JS, React, Next.js, TypeScript",
         "Backend: .NET, C#, ASP.NET Core, TypeScript",
         "Databases: MS SQL Server, Cosmos DB, MongoDB",

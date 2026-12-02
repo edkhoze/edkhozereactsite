@@ -47,7 +47,7 @@ const Hero = () => {
 
             {/* Role subtitle */}
             <p className="font-mono text-terminal-green text-lg md:text-xl mb-6">
-              Solution Architecture | Sitecore DXP | .NET | Cloud | AI
+              Solution Architecture | Sitecore & Optimizely DXP | .NET | Cloud | AI
             </p>
 
             {/* Bio */}
@@ -55,7 +55,7 @@ const Hero = () => {
               Over 20 years of experience in IT, half of which was spent in
               Australia, the other half overseas — Europe, Singapore and the USA.
               Proven track record delivering large and complex projects for Fortune 500 companies and SMEs.
-              I focus on Solution Architecture, Cloud (Azure, AWS), Microsoft stack (.NET), Sitecore DXP,
+              I focus on Solution Architecture, Cloud (Azure, AWS), Microsoft stack (.NET), Sitecore & Optimizely DXP,
               DevSecOps (CI/CD, IaC, Docker containers, Azure DevOps) and AI / LLM tools
               (Python, LangChain & LangGraph, RAG, Microsoft Foundry).
             </p>
@@ -162,7 +162,7 @@ const Hero = () => {
                       <span className="ml-4">
                         <span className="text-primary-foreground">"dxp"</span>
                         {": "}
-                        <span className="text-terminal-green">"Sitecore"</span>,
+                        <span className="text-terminal-green">"Sitecore, Optimizely"</span>,
                       </span>
                     ),
                   },

@@ -10,7 +10,7 @@ const Experience = () => {
         "Currently specializing in: Solution Design, Enterprise Architecture, .NET / C#, Cloud (Azure, AWS), Python and AI-enabled system & tools.",
       ],
       achievements: [],
-      technologies: "Sitecore DXP, .NET, MS Azure, AI Tools",
+      technologies: "Sitecore & Optimizely DXP, .NET, MS Azure, AI Tools",
       borderColor: "border-primary",
       dateColor: "text-primary-foreground",
       roleColor: "text-terminal-cyan",
