@@ -26,6 +26,8 @@ const deterministicChromium = {
  */
 export default defineConfig({
   testDir: "./tests",
+  // The broken link check has its own config (playwright.links.config.ts, `npm run check:links`).
+  testIgnore: ["**/links/**", "**/_*.spec.ts"],
   // Baselines are OS-specific (font rendering differs), so keep them per platform.
   snapshotPathTemplate: "{testDir}/__screenshots__/{platform}/{projectName}/{arg}{ext}",
   fullyParallel: true,

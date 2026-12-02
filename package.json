@@ -15,7 +15,8 @@
     "postbuild": "node -e \"require('fs').copyFileSync('build/index.html','build/404.html')\"",
     "test": "playwright test",
     "test:update": "playwright test --update-snapshots=all",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "check:links": "playwright test --config playwright.links.config.ts"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",
@@ -29,6 +30,7 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.32.0",
     "@playwright/test": "^1.65.2",
     "@types/node": "^22.16.5",
