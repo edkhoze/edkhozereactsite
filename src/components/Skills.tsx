@@ -70,7 +70,6 @@ const Skills = () => {
         "Azure DevOps",
         "ARM & Bicep templates",
         "PowerShell",
-        "Docker",
         "Selenium"
       ],
     },
