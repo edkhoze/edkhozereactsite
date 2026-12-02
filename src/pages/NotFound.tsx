@@ -34,7 +34,7 @@ const NotFound = () => {
           </div>
 
           {/* Terminal output */}
-          <div className="p-6 md:p-10 font-mono text-sm md:text-base leading-relaxed">
+          <div className="p-6 md:p-10 font-mono text-sm md:text-base leading-relaxed md:leading-normal">
             <p className="text-terminal-cyan break-all">
               root@edkhoze:~$ <span className="text-foreground">cd {pathname}</span>
             </p>

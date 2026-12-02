@@ -1,6 +1,144 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@theme {
+  --font-sans: Space Grotesk, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: JetBrains Mono, ui-monospace, monospace;
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-surface-lowest: hsl(var(--surface-lowest));
+  --color-surface-low: hsl(var(--surface-low));
+  --color-surface: hsl(var(--surface));
+  --color-surface-high: hsl(var(--surface-high));
+  --color-surface-highest: hsl(var(--surface-highest));
+
+  --color-terminal-green: hsl(var(--secondary-light));
+  --color-terminal-cyan: hsl(var(--tertiary-light));
+
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --background-image-gradient-cta: var(--gradient-cta);
+  --background-image-gradient-subtle: var(--gradient-subtle);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-glow: var(--shadow-glow);
+
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius));
+  --radius-sm: calc(var(--radius));
+
+
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility bg-dot-matrix {
+  /* Dot-matrix texture - IDE background feel */
+  background-image: radial-gradient(
+    circle,
+    hsl(var(--foreground) / 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+@utility glass {
+  /* Glassmorphism - for floating elements (nav, tooltips) */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background-color: hsl(var(--background) / 0.8);
+  border-bottom: 1px solid hsl(var(--border) / 0.3);
+}
+
+@utility bg-gradient-cta {
+  /* Gradient CTA button background */
+  background: var(--gradient-cta);
+}
+
+@utility animate-fade-in {
+  /* Animate fade-in (keep for hero) */
+  animation: fade-in 0.8s ease-out;
+}
+
+@utility text-terminal-green {
+  /* Terminal comment prefix color */
+  color: hsl(var(--secondary-light));
+}
+
+@utility text-terminal-cyan {
+  /* Cyan prompt color */
+  color: hsl(var(--tertiary-light));
+}
+
+@utility hover-glow {
+  /* Ambient glow on hover */
+  &:hover {
+    box-shadow: var(--shadow-glow);
+  }
+}
 
 /* Definition of the design system: "The Compiled Architect"
    Dark-only IDE/terminal aesthetic. All colors MUST be HSL.
@@ -94,30 +232,6 @@
 }
 
 @layer utilities {
-  /* Dot-matrix texture - IDE background feel */
-  .bg-dot-matrix {
-    background-image: radial-gradient(circle, hsl(var(--foreground) / 0.08) 1px, transparent 1px);
-    background-size: 16px 16px;
-  }
-
-  /* Glassmorphism - for floating elements (nav, tooltips) */
-  .glass {
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    background-color: hsl(var(--background) / 0.8);
-    border-bottom: 1px solid hsl(var(--border) / 0.3);
-  }
-
-  /* Gradient CTA button background */
-  .bg-gradient-cta {
-    background: var(--gradient-cta);
-  }
-
-  /* Animate fade-in (keep for hero) */
-  .animate-fade-in {
-    animation: fade-in 0.8s ease-out;
-  }
-
   @keyframes fade-in {
     from {
       opacity: 0;
@@ -127,20 +241,5 @@
       opacity: 1;
       transform: translateY(0);
     }
-  }
-
-  /* Terminal comment prefix color */
-  .text-terminal-green {
-    color: hsl(var(--secondary-light));
-  }
-
-  /* Cyan prompt color */
-  .text-terminal-cyan {
-    color: hsl(var(--tertiary-light));
-  }
-
-  /* Ambient glow on hover */
-  .hover-glow:hover {
-    box-shadow: var(--shadow-glow);
   }
 }

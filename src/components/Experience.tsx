@@ -137,7 +137,7 @@ const Experience = () => {
           <h2 className="font-mono text-terminal-cyan text-2xl font-bold tracking-tight whitespace-nowrap">
             // work_experience
           </h2>
-          <div className="h-px flex-grow bg-border/20" />
+          <div className="h-px grow bg-border/20" />
         </div>
 
         {/* Timeline */}

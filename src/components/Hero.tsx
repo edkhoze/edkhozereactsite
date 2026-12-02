@@ -141,7 +141,7 @@ const Hero = () => {
               </div>
 
               {/* Code content */}
-              <div className="p-6 font-mono text-sm md:text-base leading-relaxed">
+              <div className="p-6 font-mono text-sm md:text-base leading-relaxed md:leading-normal">
                 {[
                   { line: "01", content: <span className="text-white">{"{"}</span> },
                   {

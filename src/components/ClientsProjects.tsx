@@ -28,7 +28,7 @@ const ClientsProjects = () => {
           <h2 className="font-mono text-primary-foreground text-2xl font-bold tracking-tight whitespace-nowrap">
             // notable_projects
           </h2>
-          <div className="h-px flex-grow bg-border/20" />
+          <div className="h-px grow bg-border/20" />
         </div>
         <p className="text-muted-foreground text-sm mb-12">
           Organisations I had the privilege of helping with their web implementations and digital transformations.

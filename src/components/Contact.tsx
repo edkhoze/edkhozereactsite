@@ -143,7 +143,7 @@ const Contact = () => {
                     setFormData({ ...formData, name: e.target.value })
                   }
                   placeholder="ENTER_NAME"
-                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 outline-none"
+                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 outline-hidden"
                 />
               </div>
 
@@ -159,7 +159,7 @@ const Contact = () => {
                     setFormData({ ...formData, email: e.target.value })
                   }
                   placeholder="USER@DOMAIN.COM"
-                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 outline-none"
+                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 outline-hidden"
                 />
               </div>
 
@@ -175,7 +175,7 @@ const Contact = () => {
                   }
                   placeholder="DESCRIBE_PROJECT_OR_INQUIRY"
                   rows={4}
-                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 resize-none outline-none"
+                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 resize-none outline-hidden"
                 />
               </div>
 
