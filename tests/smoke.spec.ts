@@ -76,8 +76,8 @@ test("unknown URL shows the Not Found page", async ({ page }) => {
   await expect(page).toHaveURL("/");
 });
 
-test("build output is ready for GitHub Pages", async ({}, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop", "File check only needs to run once");
+test("build output is ready for GitHub Pages", async () => {
+  test.skip(test.info().project.name !== "desktop", "File check only needs to run once");
   // 404.html makes GitHub Pages serve the app for unknown URLs; CNAME keeps the custom domain.
   expect(existsSync("build/404.html")).toBe(true);
   expect(readFileSync("build/404.html", "utf8")).toBe(readFileSync("build/index.html", "utf8"));

@@ -198,6 +198,18 @@ const Hero = () => {
                     line: "07",
                     content: (
                       <span className="ml-4">
+                        <span className="text-primary-foreground">"security"</span>
+                        {": "}
+                        <span className="text-terminal-green">
+                          "OWASP Top 10, WAF (AWS, Azure), CSP, SonarQube, Dependabot, Pen Testing"
+                        </span>,
+                      </span>
+                    ),
+                  },
+                  {
+                    line: "08",
+                    content: (
+                      <span className="ml-4">
                         <span className="text-primary-foreground">"frontend"</span>
                         {": "}
                         <span className="text-terminal-green">"JS, React, Next.js, TypeScript"</span>,
@@ -205,7 +217,7 @@ const Hero = () => {
                     ),
                   },
                   {
-                    line: "08",
+                    line: "09",
                     content: (
                       <span className="ml-4">
                         <span className="text-primary-foreground">"ai"</span>
@@ -215,7 +227,7 @@ const Hero = () => {
                     ),
                   },
                   {
-                    line: "09",
+                    line: "10",
                     content: (
                       <span className="ml-4">
                         <span className="text-primary-foreground">"architecture"</span>
@@ -224,7 +236,7 @@ const Hero = () => {
                     ),
                   },
                   {
-                    line: "10",
+                    line: "11",
                     content: (
                       <span className="ml-8">
                         <span className="text-terminal-green">"requirements gathering & analysis"</span>
@@ -234,7 +246,7 @@ const Hero = () => {
                     ),
                   },
                   {
-                    line: "11",
+                    line: "12",
                     content: (
                       <span className="ml-8">
                         <span className="text-terminal-green">"specifying solution's quality attributes"</span>
@@ -243,8 +255,8 @@ const Hero = () => {
                       </span>
                     ),
                   },
-                  { line: "12", content: <span className="ml-4">]</span> },
-                  { line: "13", content: <span className="text-white">{"}"}</span> },
+                  { line: "13", content: <span className="ml-4">]</span> },
+                  { line: "14", content: <span className="text-white">{"}"}</span> },
                 ].map((row) => (
                   <div key={row.line} className="flex">
                     <span className="text-muted-foreground mr-4 select-none w-6 text-right">
@@ -255,7 +267,7 @@ const Hero = () => {
                 ))}
                 <div className="flex mt-2 animate-pulse">
                   <span className="text-muted-foreground mr-4 select-none w-6 text-right">
-                    14
+                    15
                   </span>
                   <span className="bg-terminal-cyan w-2 h-4" />
                 </div>
