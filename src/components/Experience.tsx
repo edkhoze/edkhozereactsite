@@ -6,8 +6,9 @@ const Experience = () => {
       role: "Independent Consultant",
       location: "Melbourne, Australia",
       descriptionBullets: [
-        "Continuing to consult after returning to Australia from my stint at EPAM in the US.",
-        "Currently specializing in: Solution Design, Enterprise Architecture, .NET / C#, Cloud (Azure, AWS), Python and AI-enabled system & tools.",
+        // \u2060 (word joiner) keeps "2020–2025" from breaking across lines
+        "Bringing US enterprise experience (Fortune 500 clients, 2020\u2060–\u20602025) to Australian organisations as a solutions / enterprise architect and AI-enabled engineer.",
+        "Currently specializing in: Solution Design, Enterprise Architecture, .NET / C#, Cloud (Azure, AWS), DevSecOps, Python & AI-enabled tools.",
       ],
       achievements: [],
       technologies: "Sitecore & Optimizely DXP, .NET, MS Azure, AI Tools",
