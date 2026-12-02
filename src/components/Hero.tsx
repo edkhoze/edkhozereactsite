@@ -69,7 +69,7 @@ const Hero = () => {
                 </span>
                 <div className="flex items-center gap-1.5">
                   <div className="w-2 h-2 rounded-full bg-terminal-green/40" />
-                  <span className="font-mono text-[10px] text-muted-foreground/60">
+                  <span className="font-mono text-[10px] text-foreground/70">
                     {certifications.length} CERTS
                   </span>
                 </div>
@@ -135,7 +135,7 @@ const Hero = () => {
                   <div className="w-2.5 h-2.5 rounded-full bg-terminal-cyan/40" />
                   <div className="w-2.5 h-2.5 rounded-full bg-terminal-green/40" />
                 </div>
-                <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
+                <span className="font-mono text-[10px] text-foreground/70 uppercase tracking-widest">
                   expertise_config.json
                 </span>
               </div>

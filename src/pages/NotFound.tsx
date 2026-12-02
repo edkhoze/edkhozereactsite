@@ -28,7 +28,7 @@ const NotFound = () => {
               <div className="w-2.5 h-2.5 rounded-full bg-terminal-cyan/40" />
               <div className="w-2.5 h-2.5 rounded-full bg-terminal-green/40" />
             </div>
-            <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
+            <span className="font-mono text-[10px] text-foreground/70 uppercase tracking-widest">
               error.log
             </span>
           </div>

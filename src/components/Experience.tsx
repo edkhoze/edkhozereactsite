@@ -160,6 +160,7 @@ const Experience = () => {
             />
             {/* Erudit label */}
             <div
+              aria-hidden="true" data-decorative
               className="hidden md:block absolute z-20 font-mono text-[10px] text-terminal-green/50 uppercase tracking-widest"
               style={{
                 left: "-14px",

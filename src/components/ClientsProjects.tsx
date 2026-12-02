@@ -46,10 +46,10 @@ const ClientsProjects = () => {
             >
               {/* Top row: hex ID + number */}
               <div className="flex justify-between items-start w-full mb-3">
-                <span className="font-mono text-[9px] text-primary-foreground/40 tracking-widest uppercase">
+                <span aria-hidden="true" data-decorative className="font-mono text-[9px] text-primary-foreground/40 tracking-widest uppercase">
                   ID: 0x{String((index + 1) * 1117).padStart(4, "0")}
                 </span>
-                <span className="font-mono text-sm font-bold text-muted-foreground/30">
+                <span aria-hidden="true" data-decorative className="font-mono text-sm font-bold text-muted-foreground/30">
                   {String(index + 1).padStart(2, "0")} /
                 </span>
               </div>

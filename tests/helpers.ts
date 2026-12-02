@@ -26,3 +26,20 @@ export const DESKTOP_NAV_MIN_WIDTH = 1024;
 /** True when the viewport shows the hamburger menu rather than the desktop nav links. */
 export const hasHamburgerMenu = (viewport: { width: number } | null) =>
   (viewport?.width ?? 0) < DESKTOP_NAV_MIN_WIDTH;
+
+/**
+ * Jump every CSS animation to its final state (infinite ones, like the pulsing dots, back to
+ * the start), so checks such as colour contrast see the real colours, not a mid-fade frame.
+ */
+export async function settleAnimations(page: Page) {
+  await page.evaluate(() =>
+    document.getAnimations().forEach((a) => {
+      if (a.effect?.getTiming().iterations === Infinity) {
+        a.pause();
+        a.currentTime = 0;
+      } else {
+        a.finish();
+      }
+    }),
+  );
+}

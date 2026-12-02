@@ -24,12 +24,12 @@ const Index = () => {
       </main>
       <footer className="bg-surface-lowest py-8 border-t border-border/20">
         <div className="max-w-[1440px] mx-auto px-6 flex items-center justify-between">
-          <p className="font-mono text-xs text-muted-foreground/60">
+          <p className="font-mono text-xs text-muted-foreground">
             <span className="text-terminal-green">// EOF</span>
             {"  "}&copy; {new Date().getFullYear()} Edward Khoze
           </p>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] uppercase text-muted-foreground/60 mr-2">Status</span>
+            <span className="font-mono text-[10px] uppercase text-muted-foreground mr-2">Status</span>
             <div className="w-2 h-2 rounded-full bg-terminal-green animate-pulse" />
             <span className="font-mono text-[10px] text-terminal-green">SYSTEM_ONLINE</span>
           </div>
