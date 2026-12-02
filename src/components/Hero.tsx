@@ -47,7 +47,7 @@ const Hero = () => {
 
             {/* Role subtitle */}
             <p className="font-mono text-terminal-green text-lg md:text-xl mb-6">
-              Solution Architecture | Sitecore & Optimizely DXP | .NET | Cloud | AI
+              Architecture | Sitecore | Optimizely | .NET | Cloud | AI
             </p>
 
             {/* Bio */}
