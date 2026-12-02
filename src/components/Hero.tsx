@@ -201,7 +201,7 @@ const Hero = () => {
                         <span className="text-primary-foreground">"security"</span>
                         {": "}
                         <span className="text-terminal-green">
-                          "OWASP Top 10, WAF (AWS, Azure), CSP, SonarQube, Dependabot, Pen Testing"
+                          "OWASP Top 10, WAF (AWS, Azure), CSP, SonarQube, Pen Testing"
                         </span>,
                       </span>
                     ),
