@@ -1,4 +1,4 @@
-import { GraduationCap } from "lucide-react";
+import { BookOpen, GraduationCap } from "lucide-react";
 
 const Hero = () => {
   const certifications = [
@@ -69,7 +69,9 @@ const Hero = () => {
                 </span>
                 <div className="flex items-center gap-1.5">
                   <div className="w-2 h-2 rounded-full bg-terminal-green/40" />
-                  <span className="font-mono text-[10px] text-muted-foreground/60">7 CERTS</span>
+                  <span className="font-mono text-[10px] text-muted-foreground/60">
+                    {certifications.length} CERTS
+                  </span>
                 </div>
               </div>
 
@@ -96,6 +98,12 @@ const Hero = () => {
                       {cert.name}
                     </span>
                   ))}
+                </div>
+
+                {/* Courses (not certifications, so shown apart from the cert badges) */}
+                <div className="flex items-center gap-2 text-sm">
+                  <BookOpen className="w-4 h-4 text-terminal-green shrink-0" />
+                  <span className="font-mono text-foreground">GenAI & Anthropic courses</span>
                 </div>
               </div>
             </div>
