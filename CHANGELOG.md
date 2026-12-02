@@ -2,6 +2,30 @@
 
 Notable changes to edkhoze.com. Dates are when the change landed on `master`.
 
+## [2.1.0] — 2026-12-02 — Library upgrades, accessibility and link checks
+
+### Upgraded
+- React 18 → 19. The JS bundle grows from 244 to 328 KB because the React 19 runtime is bigger.
+- Vite 7 → 8 (Rolldown): builds are about twice as fast. Switched from `@vitejs/plugin-react-swc`
+  to `@vitejs/plugin-react`, as Vite 8 recommends.
+- Tailwind CSS 3 → 4: the configuration moved from `tailwind.config.ts` into `src/index.css`
+  (`@theme`), it now runs through the `@tailwindcss/vite` plugin (no PostCSS), and
+  `tailwind-merge` went 2 → 3. Rendering is identical to v3.
+- lucide-react 0.462 → 1.x. The LinkedIn icon is now a local component, because 1.0 removed
+  brand icons.
+- ESLint 9 → 10, eslint-plugin-react-hooks 7 (adds the React Compiler rules), globals 17.
+- TypeScript 5.9 → 6.0 (removed the deprecated `baseUrl`); `@types/node` 22 → 24 to match Node.
+- Held back: TypeScript 7 (not yet supported by typescript-eslint) and `@types/node` 25+.
+
+### Added
+- Accessibility tests with axe-core (WCAG 2.2 A/AA plus best practices) at all 7 screen sizes.
+- On-demand broken link check: `npm run check:links`.
+
+### Changed
+- Brightened low-contrast text to at least 4.5:1: the footer copyright and "Status", the
+  "7 CERTS" counter, and the code panel and 404 window titles. Decorative labels are marked
+  `aria-hidden`.
+
 ## [2.0.1] — 2026-12-02 — Maintenance
 
 ### Added
