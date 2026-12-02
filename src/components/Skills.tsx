@@ -8,7 +8,7 @@ const Skills = () => {
         "Requirements gathering & analysis",
         "Defining functional & non-functional specs",
         "Specifying solution's quality attributes",
-        "Specifying constrains & assumptions",
+        "Specifying constraints & assumptions",
         "cloud-native, microservices, serverless, event-driven architectures",
         "Tools: Miro, MS Visio, Draw.io, Sparx EA, UML"
       ],

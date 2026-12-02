@@ -231,7 +231,7 @@ const Hero = () => {
                       <span className="ml-8">
                         <span className="text-terminal-green">"specifying solution's quality attributes"</span>
                         {", "}
-                        <span className="text-terminal-green">"constrains & assumptions"</span>
+                        <span className="text-terminal-green">"constraints & assumptions"</span>
                       </span>
                     ),
                   },
