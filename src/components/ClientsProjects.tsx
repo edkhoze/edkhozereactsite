@@ -12,7 +12,7 @@ const ClientsProjects = () => {
     { name: "Synergy", logo: "/logos/synergy.png", website: "https://www.synergy.net.au/", description: "Large new website implementation with multiple vendors" },
     { name: "Water Corporation", logo: "/logos/water-corporation.png", website: "https://www.watercorporation.com.au/", description: "Innovative features within large Sitecore implementation" },
     { name: "Dept of Health WA", logo: "/logos/healthywa.png", website: "https://www.healthywa.wa.gov.au/", description: "Supporting and enhancing HealthyWA website" },
-    { name: "David Jones", logo: "/logos/david-jones.png", website: "https://www.davidjones.com/gift-registry", description: "Gift registry feature development" },
+    { name: "Stockland", website: "https://www.stockland.com.au", description: "Focusing on Solution Architecture, Cybersecurity and Stability" },
     { name: "Sanitarium", logo: "/logos/sanitarium.png", website: "https://www.sanitarium.com/au", description: "Brand new website for Australia & New Zealand" },
     { name: "Textron Aviation", logo: "/logos/textron-aviation.svg", website: "https://txtav.com", description: "Sitecore 10.3 Headless + Aircraft Specs data project" },
     { name: "OneGeisinger", logo: "/logos/geisinger.png", website: "https://www.geisinger.org", description: "Large digital transformation — digital front door" },
