@@ -1,73 +1,129 @@
-# React + TypeScript + Vite
+# edkhoze.com — Edward Khoze CV / Resume site
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Source for **[edkhoze.com](https://edkhoze.com/)**, a single-page CV site styled like an IDE/terminal
+("The Compiled Architect" design system). Built with React + TypeScript + Vite + Tailwind CSS, and
+hosted on GitHub Pages from the `gh-pages` branch.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Area        | What's used                                                             |
+| ----------- | ----------------------------------------------------------------------- |
+| Framework   | React 18, TypeScript, React Router 7                                    |
+| Build       | Vite 7 (`@vitejs/plugin-react-swc`), output to `build/`                 |
+| Styling     | Tailwind CSS 3 + `tailwindcss-animate`, design tokens in `src/index.css` |
+| Components  | One shadcn/ui component (`Button`), `lucide-react` icons                |
+| Hosting     | GitHub Pages (`gh-pages` branch) behind the custom domain `edkhoze.com` |
+| Chat widget | [Chatbase](https://www.chatbase.co/) embed, loaded from `index.html`    |
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Requires Node.js 20.19+ (developed on Node 24) and npm.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev        # http://localhost:8080 (localhost only)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+To test from a phone or another device on your network, expose the dev server explicitly:
+`npm run dev -- --host`. Only do this on a trusted network.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Script               | What it does                                                                   |
+| -------------------- | ------------------------------------------------------------------------------ |
+| `npm run dev`        | Start the Vite dev server with hot reload                                      |
+| `npm run build`      | Production build to `build/`, then copy `index.html` to `404.html` (see below) |
+| `npm run build:dev`  | Build in development mode (for debugging)                           |
+| `npm run preview`    | Serve the contents of `build/` locally to check a production build             |
+| `npm run lint`       | Run ESLint over the source                                                      |
+| `npm run deploy`     | Build, then publish `build/` to the `gh-pages` branch                          |
+
+## Editing the CV content
+
+All content lives in components under `src/components/`. Each section's data is defined in an
+array/object at the top of its file, so most updates are just text edits.
+
+| Section on the page            | File                                  | Anchor        |
+| ------------------------------ | ------------------------------------- | ------------- |
+| Top navigation + mobile menu   | `Navigation.tsx`, `NavLinks.tsx`      | —             |
+| Hero (name, headline, code panel, certifications) | `Hero.tsx`         | —             |
+| Skills                         | `Skills.tsx`                          | `#skills`     |
+| Experience                     | `Experience.tsx`                      | `#experience` |
+| Notable clients & projects     | `ClientsProjects.tsx` (logos in `public/logos/`) | `#clients` |
+| Contact                        | `Contact.tsx`                         | `#contact`    |
+| Footer                         | `src/pages/Index.tsx`                 | —             |
+
+Some sections are currently **hidden** but kept for later: `About.tsx`, `Achievements.tsx` and
+`Education.tsx`. To show one again, uncomment it in `src/pages/Index.tsx` (and add a nav link in
+`NavLinks.tsx` if needed).
+
+Page title, meta description and social-sharing (Open Graph / Twitter) tags are in `index.html`.
+
+### Design system
+
+Colours, fonts and surface tokens are defined as CSS variables in `src/index.css` and mapped to
+Tailwind classes in `tailwind.config.ts` (e.g. `bg-surface-low`, `text-terminal-green`). The design
+rationale and the original mock-ups (generated with Google Stitch) are in `designs/`:
+
+- `designs/hero_and_about_me_section/DESIGN.md` — the full "Compiled Architect" design system
+- `designs/skills_and_experience_section/`
+- `designs/projects_and_contact_section/`
+
+## Deployment
+
+The site is deployed **manually** from your machine:
+
+```bash
+npm run deploy
+```
+
+This runs `npm run build` (via `predeploy`) and then uses the
+[`gh-pages`](https://github.com/tschaub/gh-pages) package to push the `build/` folder to the
+`gh-pages` branch. GitHub Pages serves that branch; changes go live within a minute or two.
+
+Things that make this work, and shouldn't be removed:
+
+- **`public/CNAME`** contains `edkhoze.com`. Vite copies it into `build/`, so every deploy keeps the
+  custom domain. Without it, GitHub Pages would drop the domain setting on the next deploy.
+- **`404.html`** — GitHub Pages has no SPA fallback. The `postbuild` script copies `index.html` to
+  `404.html`, so unknown URLs load the app and show its own "Page not found" page.
+- **`base: "/"`** in `vite.config.ts` — correct for a custom domain at the root. If the site were
+  ever served from `edkhoze.github.io/edkhozereactsite/` instead, this would need to change.
+
+GitHub settings: *Repository → Settings → Pages* should show **Source: Deploy from a branch**,
+branch **`gh-pages` / root**, custom domain **`edkhoze.com`**, and **Enforce HTTPS** on.
+
+DNS for `edkhoze.com` is managed at the domain registrar and points to GitHub Pages
+([GitHub's instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)).
+
+## Chatbase widget
+
+The chat bubble on the site is a third-party [Chatbase](https://www.chatbase.co/) embed. The
+loader script is at the bottom of `index.html`; its bot ID is the `script.id` value. The bot's
+knowledge and behaviour are configured in the Chatbase dashboard, not in this repo. Remove that
+`<script>` block to disable the widget.
+
+## Maintenance
+
+```bash
+npm outdated       # see available updates
+npm audit          # check for known vulnerabilities
+npm update         # apply non-breaking (semver-compatible) updates
+```
+
+After updating, run `npm run lint`, `npm run build` and check the site with `npm run preview` before
+deploying. Major-version upgrades (React 19, Tailwind 4, Vite 8, ESLint 10…) need individual
+attention and testing; see `CHANGELOG.md` for what has been done so far.
+
+## Project layout
+
+```
+public/           Static files copied as-is (CNAME, favicon, robots.txt, client logos)
+src/
+  components/     Page sections (Hero, Skills, Experience, …) and ui/button.tsx
+  lib/utils.tsx   cn() helper for merging Tailwind classes
+  pages/          Index (the CV page) and NotFound
+  index.css       Tailwind layers + design tokens
+designs/          Design system docs and Stitch mock-ups
+edkhozereactsite.esproj   Visual Studio project file (optional, for opening in VS)
 ```

@@ -2,9 +2,9 @@
 
 interface Window {
   chatbase: {
-    (command: string, ...args: any[]): void;
+    (command: string, ...args: unknown[]): void;
     (command: 'identify', data: { token: string }): void;
     (command: 'getState'): string;
-    q?: any[];
+    q?: unknown[][];
   };
 }
