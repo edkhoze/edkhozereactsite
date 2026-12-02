@@ -60,6 +60,20 @@ Some sections are currently **hidden** but kept for later: `About.tsx`, `Achieve
 `Education.tsx`. To show one again, uncomment it in `src/pages/Index.tsx` (and add it to `navItems`
 in `Navigation.tsx` if it needs a nav link).
 
+### Client logos
+
+The project cards show each client's logo from `public/logos/`, rendered in one colour (white at 70%,
+brightening on hover) so every brand sits evenly on the dark cards. When adding a logo:
+
+- Prefer **SVG**; otherwise a PNG with a **transparent background**, cropped tight (no padding).
+- It must work as a **silhouette**. Anything white or light is turned white too, so a logo with
+  white lettering on a coloured box needs a one-colour "knock-out" version, where the lettering is
+  cut out of the box. See `cpa-australia.svg`, which uses an SVG mask.
+- Name files in kebab-case (`stockland.svg`) and set `logo` on the client entry in
+  `ClientsProjects.tsx`.
+
+The "all images load" test fails if a logo path is wrong.
+
 Page title, meta description and social-sharing (Open Graph / Twitter) tags are in `index.html`.
 
 ### Design system

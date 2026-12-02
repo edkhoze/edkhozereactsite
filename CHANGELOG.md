@@ -13,6 +13,9 @@ Notable changes to edkhoze.com. Dates are when the change landed on `master`.
   - smoke tests for meta tags, console errors, images, navigation, horizontal overflow, the 404
     page and the build output.
 - Accessible label and `aria-expanded` on the mobile menu button.
+- Client logos on the "notable projects" cards, in one-colour white that brightens on hover.
+  New transparent SVGs for IMF, CPA Australia, Fitness First, Sanitarium and Stockland; the
+  remaining PNGs had their white backgrounds removed and padding cropped.
 
 ### Security
 - Resolved all 24 `npm audit` findings (1 critical, 10 high, 13 moderate), mostly in build
