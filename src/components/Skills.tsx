@@ -1,3 +1,10 @@
+const SkillBadge = ({ skill, dotColor }: { skill: string; dotColor: string }) => (
+  <span className="bg-surface-highest px-3 py-1 font-mono text-xs flex items-center gap-2 border border-border/10">
+    <span className={`w-1.5 h-1.5 ${dotColor} shrink-0`} />
+    {skill}
+  </span>
+);
+
 const Skills = () => {
   const skillCategories = [
     {
@@ -8,7 +15,7 @@ const Skills = () => {
         "Requirements gathering & analysis",
         "Defining functional & non-functional specs",
         "Specifying solution's quality attributes",
-        "Specifying constrains & assumptions",
+        "Specifying constraints & assumptions",
         "cloud-native, microservices, serverless, event-driven architectures",
         "Tools: Miro, MS Visio, Draw.io, Sparx EA, UML"
       ],
@@ -18,6 +25,7 @@ const Skills = () => {
       borderColor: "border-terminal-green",
       dotColor: "bg-terminal-green",
       skills: [
+        "DXP / CMS: Sitecore, Optimizely",
         "Frontend: JS, React, Next.js, TypeScript",
         "Backend: .NET, C#, ASP.NET Core, TypeScript",
         "Databases: MS SQL Server, Cosmos DB, MongoDB",
@@ -27,7 +35,7 @@ const Skills = () => {
       ],
     },
     {
-      title: "Cloud Platforms",
+      title: "Cloud & Cybersecurity",
       borderColor: "border-terminal-cyan",
       dotColor: "bg-terminal-cyan",
       skills: [
@@ -35,6 +43,17 @@ const Skills = () => {
         "AWS",
         "Vercel",
         "Render",
+      ],
+      // Shown after the main skills with a different dot colour, as a second group.
+      secondaryDotColor: "bg-primary",
+      secondarySkills: [
+        "OWASP Top 10",
+        "WAF rules: AWS WAF, Azure WAF",
+        "Security headers & CSP",
+        "SAST: SonarQube, GitHub code scanning",
+        "Penetration testing & remediation",
+        "IAM / SSO: PingFederate, PingAccess",
+        "Secure SDLC / DevSecOps",
       ],
     },
     {
@@ -49,7 +68,6 @@ const Skills = () => {
         "Azure DevOps",
         "ARM & Bicep templates",
         "PowerShell",
-        "Docker",
         "Selenium"
       ],
     },
@@ -74,9 +92,8 @@ const Skills = () => {
         "Retrieval-Augmented Generation (RAG)",
         "Microsoft Foundry",
         "Custom Agents",
-        "Claude Code",
+        "Claude Code & Cowork",
         "GitHub Copilot",
-        "Google Antigravity, Jules, Stitch",
       ],
     },
   ];
@@ -103,15 +120,18 @@ const Skills = () => {
                 {"{ "}{category.title}{" }"}
               </h3>
               <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, skillIndex) => (
-                  <span
-                    key={skillIndex}
-                    className="bg-surface-highest px-3 py-1 font-mono text-xs flex items-center gap-2 border border-border/10"
-                  >
-                    <span className={`w-1.5 h-1.5 ${category.dotColor} shrink-0`} />
-                    {skill}
-                  </span>
+                {category.skills.map((skill) => (
+                  <SkillBadge key={skill} skill={skill} dotColor={category.dotColor} />
                 ))}
+                {category.secondarySkills && (
+                  <>
+                    {/* Full-width break: the second group always starts on its own row */}
+                    <div className="basis-full h-0" aria-hidden="true" />
+                    {category.secondarySkills.map((skill) => (
+                      <SkillBadge key={skill} skill={skill} dotColor={category.secondaryDotColor} />
+                    ))}
+                  </>
+                )}
               </div>
             </div>
           ))}

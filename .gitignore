@@ -26,3 +26,15 @@ build-ssr
 *.sw?
 .agent/
 .agents/
+
+# Visual Studio build output
+obj/
+bin/
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/

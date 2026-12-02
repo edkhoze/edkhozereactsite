@@ -78,6 +78,8 @@ const Navigation = () => {
                 variant="ghost"
                 size="icon"
                 className="lg:hidden font-mono"
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMobileMenuOpen}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               >
                 {isMobileMenuOpen ? <X /> : <Menu />}

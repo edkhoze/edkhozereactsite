@@ -1,4 +1,4 @@
-import { GraduationCap } from "lucide-react";
+import { BookOpen, GraduationCap } from "lucide-react";
 
 const Hero = () => {
   const certifications = [
@@ -47,7 +47,7 @@ const Hero = () => {
 
             {/* Role subtitle */}
             <p className="font-mono text-terminal-green text-lg md:text-xl mb-6">
-              Solution Architecture | Sitecore DXP | .NET | Cloud | AI
+              Architecture | Sitecore | Optimizely | .NET | Cloud | AI
             </p>
 
             {/* Bio */}
@@ -55,7 +55,7 @@ const Hero = () => {
               Over 20 years of experience in IT, half of which was spent in
               Australia, the other half overseas — Europe, Singapore and the USA.
               Proven track record delivering large and complex projects for Fortune 500 companies and SMEs.
-              I focus on Solution Architecture, Cloud (Azure, AWS), Microsoft stack (.NET), Sitecore DXP,
+              I focus on Solution Architecture, Cloud (Azure, AWS), Microsoft stack (.NET), Sitecore & Optimizely DXP,
               DevSecOps (CI/CD, IaC, Docker containers, Azure DevOps) and AI / LLM tools
               (Python, LangChain & LangGraph, RAG, Microsoft Foundry).
             </p>
@@ -69,7 +69,9 @@ const Hero = () => {
                 </span>
                 <div className="flex items-center gap-1.5">
                   <div className="w-2 h-2 rounded-full bg-terminal-green/40" />
-                  <span className="font-mono text-[10px] text-muted-foreground/60">7 CERTS</span>
+                  <span className="font-mono text-[10px] text-muted-foreground/60">
+                    {certifications.length} CERTS
+                  </span>
                 </div>
               </div>
 
@@ -96,6 +98,12 @@ const Hero = () => {
                       {cert.name}
                     </span>
                   ))}
+                </div>
+
+                {/* Courses (not certifications, so shown apart from the cert badges) */}
+                <div className="flex items-center gap-2 text-sm">
+                  <BookOpen className="w-4 h-4 text-terminal-green shrink-0" />
+                  <span className="font-mono text-foreground">GenAI & Anthropic courses</span>
                 </div>
               </div>
             </div>
@@ -162,7 +170,7 @@ const Hero = () => {
                       <span className="ml-4">
                         <span className="text-primary-foreground">"dxp"</span>
                         {": "}
-                        <span className="text-terminal-green">"Sitecore"</span>,
+                        <span className="text-terminal-green">"Sitecore, Optimizely"</span>,
                       </span>
                     ),
                   },
@@ -190,6 +198,18 @@ const Hero = () => {
                     line: "07",
                     content: (
                       <span className="ml-4">
+                        <span className="text-primary-foreground">"security"</span>
+                        {": "}
+                        <span className="text-terminal-green">
+                          "OWASP Top 10, WAF (AWS, Azure), CSP, SonarQube, Pen Testing"
+                        </span>,
+                      </span>
+                    ),
+                  },
+                  {
+                    line: "08",
+                    content: (
+                      <span className="ml-4">
                         <span className="text-primary-foreground">"frontend"</span>
                         {": "}
                         <span className="text-terminal-green">"JS, React, Next.js, TypeScript"</span>,
@@ -197,7 +217,7 @@ const Hero = () => {
                     ),
                   },
                   {
-                    line: "08",
+                    line: "09",
                     content: (
                       <span className="ml-4">
                         <span className="text-primary-foreground">"ai"</span>
@@ -207,7 +227,7 @@ const Hero = () => {
                     ),
                   },
                   {
-                    line: "09",
+                    line: "10",
                     content: (
                       <span className="ml-4">
                         <span className="text-primary-foreground">"architecture"</span>
@@ -216,7 +236,7 @@ const Hero = () => {
                     ),
                   },
                   {
-                    line: "10",
+                    line: "11",
                     content: (
                       <span className="ml-8">
                         <span className="text-terminal-green">"requirements gathering & analysis"</span>
@@ -226,17 +246,17 @@ const Hero = () => {
                     ),
                   },
                   {
-                    line: "11",
+                    line: "12",
                     content: (
                       <span className="ml-8">
                         <span className="text-terminal-green">"specifying solution's quality attributes"</span>
                         {", "}
-                        <span className="text-terminal-green">"constrains & assumptions"</span>
+                        <span className="text-terminal-green">"constraints & assumptions"</span>
                       </span>
                     ),
                   },
-                  { line: "12", content: <span className="ml-4">]</span> },
-                  { line: "13", content: <span className="text-white">{"}"}</span> },
+                  { line: "13", content: <span className="ml-4">]</span> },
+                  { line: "14", content: <span className="text-white">{"}"}</span> },
                 ].map((row) => (
                   <div key={row.line} className="flex">
                     <span className="text-muted-foreground mr-4 select-none w-6 text-right">
@@ -247,7 +267,7 @@ const Hero = () => {
                 ))}
                 <div className="flex mt-2 animate-pulse">
                   <span className="text-muted-foreground mr-4 select-none w-6 text-right">
-                    14
+                    15
                   </span>
                   <span className="bg-terminal-cyan w-2 h-4" />
                 </div>
