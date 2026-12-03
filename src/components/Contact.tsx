@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Mail, Phone } from "lucide-react";
 import LinkedinIcon from "@/components/icons/LinkedinIcon";
+import { trackEvent } from "@/lib/analytics";
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    trackEvent("contact-form-submit");
     window.location.href = `mailto:jobs@edkhoze.com?subject=Contact from ${formData.name}&body=${encodeURIComponent(`From: ${formData.name} (${formData.email})\n\n${formData.message}`)}`;
   };
 
@@ -15,6 +17,7 @@ const Contact = () => {
       icon: Mail,
       label: "JOBS@EDKHOZE.COM",
       href: "mailto:jobs@edkhoze.com",
+      trackAs: "email",
       iconColor: "text-primary",
       hoverBorder: "hover:border-primary/50",
       hoverArrow: "group-hover:text-primary",
@@ -23,6 +26,7 @@ const Contact = () => {
       icon: Phone,
       label: "+61 423 632 922",
       href: "tel:+61423632922",
+      trackAs: "phone",
       iconColor: "text-terminal-green",
       hoverBorder: "hover:border-terminal-green/50",
       hoverArrow: "group-hover:text-terminal-green",
@@ -31,6 +35,7 @@ const Contact = () => {
       icon: LinkedinIcon,
       label: "LINKEDIN/EDWARDKHOZE",
       href: "https://www.linkedin.com/in/edwardkhoze/",
+      trackAs: "linkedin",
       iconColor: "text-terminal-cyan",
       hoverBorder: "hover:border-terminal-cyan/50",
       hoverArrow: "group-hover:text-terminal-cyan",
@@ -62,6 +67,8 @@ const Contact = () => {
                 <a
                   key={index}
                   href={item.href}
+                  data-umami-event="contact-link"
+                  data-umami-event-type={item.trackAs}
                   target={item.href.startsWith("http") ? "_blank" : undefined}
                   rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className={`group flex items-center justify-between py-4 border-b border-border/10 ${item.hoverBorder} transition-colors`}

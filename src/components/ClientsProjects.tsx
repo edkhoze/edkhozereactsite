@@ -40,6 +40,8 @@ const ClientsProjects = () => {
             <a
               key={index}
               href={client.website}
+              data-umami-event="client-site"
+              data-umami-event-client={client.name}
               target="_blank"
               rel="noopener noreferrer"
               className="group bg-surface border border-border/20 rounded-md px-5 py-4 flex flex-col items-center text-center hover:border-primary/40 hover:bg-surface-high transition-all duration-200"

@@ -7,11 +7,13 @@ export const FIXED_DATE = new Date("2026-06-01T12:00:00Z");
 /**
  * Load a page in a deterministic state:
  * - third-party Chatbase widget blocked (it loads async and would change every shot)
+ * - Umami analytics blocked, so test runs never send anything
  * - clock frozen for the footer year
  * - web fonts fully loaded before any screenshot
  */
 export async function openPage(page: Page, url = "/") {
   await page.route(/chatbase\.co/, (route) => route.abort());
+  await page.route(/cloud\.umami\.is/, (route) => route.abort());
   await page.clock.setFixedTime(FIXED_DATE);
   await page.goto(url);
   await page.evaluate(() => document.fonts.ready);

@@ -41,3 +41,6 @@ bin/
 test-results/
 playwright-report/
 blob-report/
+
+# Private notes (account details etc.): kept local, never pushed to this public repo
+.private/
