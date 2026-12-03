@@ -15,6 +15,7 @@ hosted on GitHub Pages from the `gh-pages` branch.
 | Tests       | Playwright: visual, behaviour, accessibility (axe-core), link check     |
 | Hosting     | GitHub Pages (`gh-pages` branch) behind the custom domain `edkhoze.com` |
 | Chat widget | [Chatbase](https://www.chatbase.co/) embed, loaded from `index.html`    |
+| Analytics   | [Umami Cloud](https://umami.is/) (Hobby, free), cookieless, loaded from `index.html` |
 
 ## Getting started
 
@@ -128,7 +129,7 @@ npx playwright test --project=iphone     # just one screen size
   label. If you add a similar decorative element, mark it the same way. Anything a reader
   needs must pass.
 
-To keep screenshots identical between runs, the tests block the Chatbase widget, freeze the clock
+To keep screenshots identical between runs, the tests block the Chatbase widget and Umami analytics, freeze the clock
 (so the footer year doesn't change), switch off CSS animations, wait for web fonts, and hide the
 fixed nav bar in the section screenshots (`tests/hide-fixed-nav.css`). Chromium shades text edges
 very slightly differently from run to run, so `playwright.config.ts` allows a small per-pixel
@@ -194,6 +195,30 @@ The chat bubble on the site is a third-party [Chatbase](https://www.chatbase.co/
 loader script is at the bottom of `index.html`; its bot ID is the `script.id` value. The bot's
 knowledge and behaviour are configured in the Chatbase dashboard, not in this repo. Remove that
 `<script>` block to disable the widget.
+
+## Analytics (Umami)
+
+Visits and a few clicks are counted with [Umami Cloud](https://cloud.umami.is/) on the free Hobby
+plan (about 100k events a month, 6 months of history). Umami sets no cookies and stores no
+personal data, so the site needs no consent banner. The dashboard is at
+[cloud.umami.is](https://cloud.umami.is/); account details are kept outside this public repo.
+
+- **Script:** in the `<head>` of `index.html`. `data-website-id` identifies the site (it's public by
+  design); `data-domains="edkhoze.com"` means only the live site is counted, never `localhost`,
+  previews or test runs. The tests also block the script outright.
+- **Events:** declared in markup with `data-umami-event` attributes, with extra details in
+  `data-umami-event-<name>` attributes. Events that aren't a plain click use `trackEvent()` from
+  `src/lib/analytics.ts`.
+
+| Event                 | Fired when                                  | Details                          |
+| --------------------- | ------------------------------------------- | -------------------------------- |
+| `get-in-touch`        | Hero "Get In Touch" button clicked          |                                  |
+| `contact-link`        | Email, phone or LinkedIn link clicked       | `type`: `email` / `phone` / `linkedin` |
+| `client-site`         | A notable-projects card clicked             | `client`: the client's name      |
+| `contact-form-submit` | Contact form sent                           |                                  |
+
+Events show under *Events* in the dashboard. To remove analytics, delete the Umami `<script>` in
+`index.html`.
 
 ## Maintenance
 

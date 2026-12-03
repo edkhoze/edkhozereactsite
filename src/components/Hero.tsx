@@ -112,6 +112,7 @@ const Hero = () => {
             <div className="flex flex-wrap gap-4">
               <button
                 onClick={() => scrollToSection("contact")}
+                data-umami-event="get-in-touch"
                 className="px-8 py-4 bg-gradient-cta text-white font-mono font-bold tracking-tight hover:opacity-90 transition-all flex items-center gap-2"
               >
                 Get In Touch

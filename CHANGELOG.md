@@ -2,6 +2,14 @@
 
 Notable changes to edkhoze.com. Dates are when the change landed on `master`.
 
+## [Unreleased]
+
+### Added
+- Cookieless analytics with [Umami Cloud](https://umami.is/) (free Hobby plan): page views, plus
+  click events for the "Get In Touch" button, the email/phone/LinkedIn links, the client cards
+  and the contact form. Counts only the live domain; blocked in tests. See *Analytics* in the
+  README.
+
 ## [2.1.0] — 2026-12-02 — Library upgrades, accessibility and link checks
 
 ### Upgraded

@@ -16,8 +16,8 @@ test("page loads with title, meta tags and no console errors", async ({ page }) 
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Solution Architect/);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /Edward Khoze/);
 
-  // Chatbase is blocked in tests, so ignore the failed request it causes.
-  expect(errors.filter((e) => !/chatbase|ERR_FAILED/i.test(e))).toEqual([]);
+  // Chatbase and Umami are blocked in tests, so ignore the failed requests they cause.
+  expect(errors.filter((e) => !/chatbase|umami|ERR_FAILED/i.test(e))).toEqual([]);
 });
 
 test("all sections render", async ({ page }) => {
@@ -38,6 +38,26 @@ test("all images load", async ({ page }) => {
       .map((img) => img.src),
   );
   expect(broken).toEqual([]);
+});
+
+test("analytics is set up and tags the key clicks", async ({ page }) => {
+  await openPage(page);
+  // Script loaded with the site's ID and limited to the live domain (no localhost/test visits).
+  const script = page.locator('script[src="https://cloud.umami.is/script.js"]');
+  await expect(script).toHaveAttribute("data-website-id", "a2142809-51c5-49bd-bdbf-f884a637173f");
+  await expect(script).toHaveAttribute("data-domains", "edkhoze.com");
+
+  // Every contact link and client card reports a click event with a label.
+  for (const type of ["email", "phone", "linkedin"]) {
+    await expect(page.locator(`a[data-umami-event="contact-link"][data-umami-event-type="${type}"]`)).toHaveCount(1);
+  }
+  const cards = page.locator("#clients a[href^='http']");
+  await expect(cards).not.toHaveCount(0);
+  for (const card of await cards.all()) {
+    await expect(card).toHaveAttribute("data-umami-event", "client-site");
+    await expect(card).toHaveAttribute("data-umami-event-client", /\S/);
+  }
+  await expect(page.locator('[data-umami-event="get-in-touch"]')).toHaveCount(1);
 });
 
 test.describe("desktop navigation", () => {
