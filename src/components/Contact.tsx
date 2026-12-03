@@ -1,15 +1,75 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Mail, Phone } from "lucide-react";
 import LinkedinIcon from "@/components/icons/LinkedinIcon";
+import HCaptcha, { type HCaptchaHandle } from "@/components/HCaptcha";
 import { trackEvent } from "@/lib/analytics";
+import {
+  CONTACT_EMAIL,
+  HCAPTCHA_SITE_KEY,
+  mailtoLink,
+  sendContactMessage,
+  type ContactMessage,
+  type SendResult,
+} from "@/lib/contactForm";
+
+type Status = "idle" | "sending" | "sent" | "failed";
+
+const ERROR_TEXT: Record<Exclude<SendResult, { ok: true }>["reason"], string> = {
+  "rate-limited": "Too many messages were sent from here just now. Please try again in a few minutes",
+  rejected: "The message service didn't accept the message",
+  network: "Couldn't reach the message service (check your connection)",
+};
+
+const inputClass =
+  "w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 outline-hidden";
+const labelClass = "block font-mono text-[10px] text-terminal-cyan uppercase mb-2";
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const empty: ContactMessage = { name: "", email: "", message: "" };
+  const [formData, setFormData] = useState(empty);
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState<string | null>(null);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaNeeded, setCaptchaNeeded] = useState(false);
+  const [loadCaptcha, setLoadCaptcha] = useState(false);
+  const [botcheck, setBotcheck] = useState(false);
+  const captcha = useRef<HCaptchaHandle>(null);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const update = (field: keyof ContactMessage) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setFormData({ ...formData, [field]: e.target.value });
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    trackEvent("contact-form-submit");
-    window.location.href = `mailto:jobs@edkhoze.com?subject=Contact from ${formData.name}&body=${encodeURIComponent(`From: ${formData.name} (${formData.email})\n\n${formData.message}`)}`;
+    if (!captchaToken) {
+      setLoadCaptcha(true);
+      setCaptchaNeeded(true);
+      return;
+    }
+    setStatus("sending");
+    setError(null);
+    const result = await sendContactMessage(formData, captchaToken, botcheck);
+    // A captcha token works only once, so a retry needs a fresh check.
+    setCaptchaToken("");
+    captcha.current?.reset();
+    // ("reason" in result) rather than result.ok: this project's tsconfig isn't strict, so
+    // TypeScript doesn't narrow on the boolean.
+    if ("reason" in result) {
+      trackEvent("contact-form-error", { reason: result.reason });
+      setStatus("failed");
+      setError(ERROR_TEXT[result.reason]);
+    } else {
+      trackEvent("contact-form-submit");
+      setStatus("sent");
+      // Move focus to the confirmation so screen readers announce it.
+      requestAnimationFrame(() => resultHeading.current?.focus());
+    }
+  };
+
+  const reset = () => {
+    setFormData(empty);
+    setStatus("idle");
+    setError(null);
   };
 
   const contactLinks = [
@@ -138,63 +198,149 @@ const Contact = () => {
               <div className="w-2 h-2 bg-border/30 rounded-full" />
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-8">
-              {/* Name */}
-              <div>
-                <label className="block font-mono text-[10px] text-terminal-cyan uppercase mb-2">
-                  // name_
-                </label>
-                <input
-                  type="text"
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  placeholder="ENTER_NAME"
-                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 outline-hidden"
-                />
+            {status === "sent" ? (
+              <div role="status" className="font-mono space-y-6 py-4">
+                <p className="text-terminal-cyan text-sm">root@edkhoze:~$ message.send()</p>
+                <h3
+                  ref={resultHeading}
+                  tabIndex={-1}
+                  className="text-terminal-green text-lg font-bold outline-hidden"
+                >
+                  ✓ 200 OK: message delivered
+                </h3>
+                <p className="text-foreground text-sm leading-relaxed">
+                  Thanks{formData.name ? `, ${formData.name}` : ""}. I'll reply to{" "}
+                  <span className="text-terminal-cyan break-all">{formData.email}</span> soon.
+                </p>
+                <button
+                  type="button"
+                  onClick={reset}
+                  className="px-6 py-3 border border-terminal-green text-terminal-green text-sm font-bold tracking-tight hover:bg-[hsl(136_71%_67%/0.1)] transition-all"
+                >
+                  &gt; send another
+                </button>
               </div>
-
-              {/* Email */}
-              <div>
-                <label className="block font-mono text-[10px] text-terminal-cyan uppercase mb-2">
-                  // email_
-                </label>
-                <input
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  placeholder="USER@DOMAIN.COM"
-                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 outline-hidden"
-                />
-              </div>
-
-              {/* Message */}
-              <div>
-                <label className="block font-mono text-[10px] text-terminal-cyan uppercase mb-2">
-                  // message_
-                </label>
-                <textarea
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  placeholder="DESCRIBE_PROJECT_OR_INQUIRY"
-                  rows={4}
-                  className="w-full bg-transparent border-0 border-b border-border/30 focus:border-terminal-cyan focus:ring-0 text-foreground font-mono text-sm px-0 py-2 placeholder:text-muted-foreground/30 resize-none outline-hidden"
-                />
-              </div>
-
-              {/* Submit */}
-              <button
-                type="submit"
-                className="w-full bg-primary hover:bg-primary/90 text-white font-mono text-sm font-bold py-4 tracking-widest transition-all active:scale-[0.98] flex items-center justify-center gap-4"
+            ) : (
+              <form
+                onSubmit={handleSubmit}
+                onFocus={() => setLoadCaptcha(true)}
+                className="space-y-8"
+                aria-busy={status === "sending"}
               >
-                EXECUTE_SEND
-              </button>
-            </form>
+                {/* Name */}
+                <div>
+                  <label htmlFor="contact-name" className={labelClass}>
+                    // name_
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    maxLength={100}
+                    value={formData.name}
+                    onChange={update("name")}
+                    placeholder="ENTER_NAME"
+                    className={inputClass}
+                  />
+                </div>
+
+                {/* Email */}
+                <div>
+                  <label htmlFor="contact-email" className={labelClass}>
+                    // email_
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    maxLength={254}
+                    value={formData.email}
+                    onChange={update("email")}
+                    placeholder="USER@DOMAIN.COM"
+                    className={inputClass}
+                  />
+                </div>
+
+                {/* Message */}
+                <div>
+                  <label htmlFor="contact-message" className={labelClass}>
+                    // message_
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    maxLength={5000}
+                    value={formData.message}
+                    onChange={update("message")}
+                    placeholder="DESCRIBE_PROJECT_OR_INQUIRY"
+                    rows={4}
+                    className={`${inputClass} resize-none`}
+                  />
+                </div>
+
+                {/* Honeypot: hidden from people, but spam bots tend to tick it. */}
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  checked={botcheck}
+                  onChange={(e) => setBotcheck(e.target.checked)}
+                  className="hidden"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  autoComplete="off"
+                />
+
+                {/* Spam check */}
+                <div className="min-h-[78px]">
+                  <HCaptcha
+                    ref={captcha}
+                    siteKey={HCAPTCHA_SITE_KEY}
+                    load={loadCaptcha}
+                    onVerify={(token) => {
+                      setCaptchaToken(token);
+                      setCaptchaNeeded(false);
+                    }}
+                    onExpire={() => setCaptchaToken("")}
+                  />
+                  {captchaNeeded && (
+                    <p role="alert" className="mt-2 font-mono text-[11px] text-destructive">
+                      // please tick "I am human" first
+                    </p>
+                  )}
+                </div>
+
+                {/* Submit */}
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="w-full bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-wait text-white font-mono text-sm font-bold py-4 tracking-widest transition-all active:scale-[0.98] flex items-center justify-center gap-4"
+                >
+                  {status === "sending" ? "SENDING..." : "EXECUTE_SEND"}
+                </button>
+
+                {status === "failed" && error && (
+                  <div role="alert" className="font-mono text-xs space-y-2 border-l-2 border-destructive pl-4">
+                    <p className="text-destructive">✗ {error}.</p>
+                    <p className="text-foreground">
+                      Please try again, or{" "}
+                      <a href={mailtoLink(formData)} className="text-terminal-cyan underline">
+                        send it from your email app
+                      </a>{" "}
+                      to {CONTACT_EMAIL}.
+                    </p>
+                  </div>
+                )}
+
+                <p className="font-mono text-[11px] text-muted-foreground">
+                  // Your details are only used to reply to you.
+                </p>
+              </form>
+            )}
           </div>
         </div>
       </div>

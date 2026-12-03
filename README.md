@@ -16,6 +16,7 @@ hosted on GitHub Pages from the `gh-pages` branch.
 | Hosting     | GitHub Pages (`gh-pages` branch) behind the custom domain `edkhoze.com` |
 | Chat widget | [Chatbase](https://www.chatbase.co/) embed, loaded from `index.html`    |
 | Analytics   | [Umami Cloud](https://umami.is/) (Hobby, free), cookieless, loaded from `index.html` |
+| Contact form | [Web3Forms](https://web3forms.com/) (free) emails messages to jobs@edkhoze.com; hCaptcha spam check |
 
 ## Getting started
 
@@ -128,8 +129,14 @@ npx playwright test --project=iphone     # just one screen size
   excluded: the project cards' "ID: 0x…" and "01 /", and the rotated "Erudit Pty Ltd" timeline
   label. If you add a similar decorative element, mark it the same way. Anything a reader
   needs must pass.
+- **`tests/contact.spec.ts`: contact form.** Sends a message and checks exactly what goes to
+  Web3Forms, then the confirmation and "send another". Also: the human check is required, empty
+  fields and bad emails don't send, rejected/busy/offline errors are explained with a working
+  email fallback, hCaptcha only loads once the visitor uses the form, and the confirmation and
+  error states pass axe. Web3Forms and hCaptcha are replaced by stand-ins (`mockWeb3Forms()` and
+  `mockHCaptcha()` in `tests/helpers.ts`), so **no real email is ever sent**.
 
-To keep screenshots identical between runs, the tests block the Chatbase widget and Umami analytics, freeze the clock
+To keep screenshots identical between runs, the tests block the Chatbase widget, Umami analytics, Web3Forms and hCaptcha, freeze the clock
 (so the footer year doesn't change), switch off CSS animations, wait for web fonts, and hide the
 fixed nav bar in the section screenshots (`tests/hide-fixed-nav.css`). Chromium shades text edges
 very slightly differently from run to run, so `playwright.config.ts` allows a small per-pixel
@@ -196,6 +203,24 @@ loader script is at the bottom of `index.html`; its bot ID is the `script.id` va
 knowledge and behaviour are configured in the Chatbase dashboard, not in this repo. Remove that
 `<script>` block to disable the widget.
 
+## Contact form (Web3Forms)
+
+The form in the contact section sends messages through [Web3Forms](https://web3forms.com/) (free
+plan: 250 submissions a month), which emails them to **jobs@edkhoze.com**. Reply-To is set to the
+sender's address, so you can just hit Reply. The subject is "New message from <name> via
+edkhoze.com". Account details are kept outside this public repo.
+
+- **Code:** `src/lib/contactForm.ts` (sending, and the email-app fallback link) and the form in
+  `src/components/Contact.tsx`. The Web3Forms access key is public by design: it can only send
+  to jobs@edkhoze.com.
+- **Spam protection:** an hCaptcha "I am human" check (Web3Forms' shared free site key, rendered
+  by `src/components/HCaptcha.tsx`) plus a hidden honeypot field. hCaptcha must also be switched
+  on for the form in the [Web3Forms dashboard](https://app.web3forms.com/) (*Block Spam* setting),
+  so the server rejects messages without it. The hCaptcha script loads only once a visitor starts
+  on the form, so it isn't on the page for everyone else.
+- **If sending fails** (service down, rate limit, offline), the form says so, keeps what was
+  typed and offers a link that opens it in the visitor's email app instead.
+
 ## Analytics (Umami)
 
 Visits and a few clicks are counted with [Umami Cloud](https://cloud.umami.is/) on the free Hobby
@@ -215,7 +240,8 @@ personal data, so the site needs no consent banner. The dashboard is at
 | `get-in-touch`        | Hero "Get In Touch" button clicked          |                                  |
 | `contact-link`        | Email, phone or LinkedIn link clicked       | `type`: `email` / `phone` / `linkedin` |
 | `client-site`         | A notable-projects card clicked             | `client`: the client's name      |
-| `contact-form-submit` | Contact form sent                           |                                  |
+| `contact-form-submit` | Contact form message delivered              |                                  |
+| `contact-form-error`  | Contact form couldn't send                  | `reason`: `rejected` / `rate-limited` / `network` |
 
 Events show under *Events* in the dashboard. To remove analytics, delete the Umami `<script>` in
 `index.html`.
@@ -247,10 +273,10 @@ also close the old one, or run on another port with `PW_PORT=4180 npm test`.
 public/           Static files copied as-is (CNAME, favicon, robots.txt, client logos)
 src/
   components/     Page sections (Hero, Skills, Experience, …) and ui/button.tsx
-  lib/utils.tsx   cn() helper for merging Tailwind classes
+  lib/            utils.tsx (cn() Tailwind helper), analytics.ts (Umami), contactForm.ts (Web3Forms)
   pages/          Index (the CV page) and NotFound
   index.css       Tailwind layers + design tokens
-tests/            Playwright tests (visual, smoke, accessibility) and baseline screenshots
+tests/            Playwright tests (visual, smoke, accessibility, contact form) and baseline screenshots
 tests/links/      Broken link check (own config: playwright.links.config.ts)
 designs/          Design system docs and Stitch mock-ups
 edkhozereactsite.esproj   Visual Studio project file (optional, for opening in VS)

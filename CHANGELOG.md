@@ -4,7 +4,17 @@ Notable changes to edkhoze.com. Dates are when the change landed on `master`.
 
 ## [Unreleased]
 
+### Changed
+- The contact form now sends messages itself, through [Web3Forms](https://web3forms.com/) (free
+  plan), instead of opening the visitor's email app (which failed silently for anyone without
+  one set up). It shows sending / delivered / error states, keeps the text if sending fails and
+  offers an email-app link as a fallback. Spam protection: hCaptcha (loaded only when a visitor
+  starts on the form) plus a honeypot field. Labels are now properly linked to their fields.
+- Fixed: the email-app link's subject wasn't URL-encoded.
+
 ### Added
+- `tests/contact.spec.ts`: contact form tests against stand-ins for Web3Forms and hCaptcha.
+- Umami event `contact-form-error`; `contact-form-submit` now fires only on delivery.
 - Cookieless analytics with [Umami Cloud](https://umami.is/) (free Hobby plan): page views, plus
   click events for the "Get In Touch" button, the email/phone/LinkedIn links, the client cards
   and the contact form. Counts only the live domain; blocked in tests. See *Analytics* in the
